@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 318" fill="#161322">
+  <title>Taisuke Nakano · @chaya2z · Site Reliability Engineer</title>
+  <defs>
+    <clipPath id="frame"><rect width="712" height="310" rx="28"/></clipPath>
+    <ellipse id="loop" rx="75" ry="34"/>
+    <ellipse id="petal" cy="-22" rx="8.2" ry="24"/>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="712" height="310" fill="#d0fa54"/>
+    <g transform="translate(616 86) rotate(37) scale(1.04)" fill="none" stroke="#161322" stroke-width="2.9">
+      <g id="half">
+        <use href="#loop" transform="translate(97 0) rotate(39)"/>
+        <use href="#loop" transform="translate(96.1 10.76) rotate(46.8)"/>
+        <use href="#loop" transform="translate(93.4 21.31) rotate(54.7)"/>
+        <use href="#loop" transform="translate(88.97 31.47) rotate(62.5)"/>
+        <use href="#loop" transform="translate(82.88 41.05) rotate(70.3)"/>
+        <use href="#loop" transform="translate(75.24 49.86) rotate(78.1)"/>
+        <use href="#loop" transform="translate(66.21 57.74) rotate(86)"/>
+        <use href="#loop" transform="translate(55.94 64.54) rotate(93.8)"/>
+        <use href="#loop" transform="translate(44.63 70.14) rotate(101.6)"/>
+        <use href="#loop" transform="translate(32.48 74.44) rotate(109.4)"/>
+        <use href="#loop" transform="translate(19.74 77.35) rotate(117.3)"/>
+        <use href="#loop" transform="translate(6.62 78.82) rotate(125.1)"/>
+        <use href="#loop" transform="translate(-6.62 78.82) rotate(132.9)"/>
+        <use href="#loop" transform="translate(-19.74 77.35) rotate(140.7)"/>
+        <use href="#loop" transform="translate(-32.48 74.44) rotate(148.6)"/>
+        <use href="#loop" transform="translate(-44.63 70.14) rotate(156.4)"/>
+        <use href="#loop" transform="translate(-55.94 64.54) rotate(164.2)"/>
+        <use href="#loop" transform="translate(-66.21 57.74) rotate(172)"/>
+        <use href="#loop" transform="translate(-75.24 49.86) rotate(179.9)"/>
+        <use href="#loop" transform="translate(-82.88 41.05) rotate(187.7)"/>
+        <use href="#loop" transform="translate(-88.97 31.47) rotate(195.5)"/>
+        <use href="#loop" transform="translate(-93.4 21.31) rotate(203.3)"/>
+        <use href="#loop" transform="translate(-96.1 10.76) rotate(211.2)"/>
+      </g>
+      <use href="#half" transform="rotate(180)"/>
+    </g>
+    <circle cx="620" cy="90" r="25" fill="#ff865c"/>
+    <g fill="#ae96ff" transform="translate(535 303) scale(1.91)">
+      <g id="quarter">
+        <use href="#petal"/>
+        <use href="#petal" transform="rotate(30)"/>
+        <use href="#petal" transform="rotate(60)"/>
+      </g>
+      <use href="#quarter" transform="rotate(90)"/>
+      <use href="#quarter" transform="rotate(180)"/>
+      <use href="#quarter" transform="rotate(270)"/>
+      <circle r="10" fill="#161322"/>
+    </g>
+  </g>
+  <text x="33" y="47" font-family="ui-monospace, Consolas, monospace" font-size="24">@chaya2z</text>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="100" font-weight="800" letter-spacing="-6">
+    <text x="28" y="135">Taisuke</text>
+    <text x="28" y="222">Nakano</text>
+    <text x="34" y="277" font-size="32" font-weight="600" letter-spacing="-1">Site Reliability Engineer</text>
+  </g>
+</svg>
