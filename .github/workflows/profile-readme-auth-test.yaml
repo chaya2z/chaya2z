@@ -14,8 +14,8 @@ jobs:
         id: app-token
         uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
-          client-id: ${{ vars.PROFILE_README_CLIENT_ID }}
-          private-key: ${{ secrets.PROFILE_README_PRIVATE_KEY }}
+          client-id: ${{ vars.PROFILE_README_APP_CLIENT_ID }}
+          private-key: ${{ secrets.PROFILE_README_APP_PRIVATE_KEY }}
           owner: ${{ github.repository_owner }}
           permission-pull-requests: read
 
