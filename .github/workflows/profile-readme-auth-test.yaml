@@ -39,3 +39,48 @@ jobs:
             --silent
 
           echo "Private pull request access: OK"
+
+      - name: Count merged pull requests
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          set -euo pipefail
+
+          from=$(date -u -d '30 days ago' '+%Y-%m-%dT%H:%M:%S+00:00')
+
+          gh api graphql --paginate --slurp \
+            -f q="user:chaya2z is:pr is:merged merged:>=$from" \
+            -f query='
+              query($q: String!, $endCursor: String) {
+                search(
+                  query: $q
+                  type: ISSUE
+                  first: 100
+                  after: $endCursor
+                ) {
+                  issueCount
+                  nodes {
+                    ... on PullRequest {
+                      id
+                      mergedBy {
+                        login
+                      }
+                    }
+                  }
+                  pageInfo {
+                    hasNextPage
+                    endCursor
+                  }
+                }
+              }
+            ' | jq -er '
+              if .[0].data.search.issueCount > 1000 then
+                error("Search result limit exceeded")
+              else
+                [
+                  .[].data.search.nodes[]
+                  | select(.mergedBy.login == "chaya2z")
+                  | .id
+                ] | unique | length
+              end
+            '
