@@ -162,3 +162,44 @@ jobs:
                 )
               }
           '
+
+      - name: Compare contribution calendars
+        env:
+          APP_TOKEN: ${{ steps.app-token.outputs.token }}
+          BUILTIN_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          fetch_calendar() {
+            GH_TOKEN="$1" gh api graphql -f query='
+              query {
+                user(login: "chaya2z") {
+                  contributionsCollection {
+                    contributionCalendar {
+                      weeks {
+                        contributionDays {
+                          date
+                          contributionCount
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ' --jq '
+              [.data.user.contributionsCollection
+                .contributionCalendar.weeks[]
+                .contributionDays[]]
+              | sort_by(.date)
+            '
+          }
+
+          app=$(fetch_calendar "$APP_TOKEN")
+          builtin=$(fetch_calendar "$BUILTIN_TOKEN")
+
+          if [ "$app" = "$builtin" ]; then
+            echo "Contribution calendars are identical"
+          else
+            echo "Contribution calendars differ"
+            exit 1
+          fi
