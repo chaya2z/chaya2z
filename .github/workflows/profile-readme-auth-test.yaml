@@ -203,3 +203,94 @@ jobs:
             echo "Contribution calendars differ"
             exit 1
           fi
+
+      - name: Compare repository languages
+        env:
+          APP_TOKEN: ${{ steps.app-token.outputs.token }}
+          BUILTIN_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          fetch_languages() {
+            GH_TOKEN="$1" gh api graphql --paginate --slurp -f query='
+              query($endCursor: String) {
+                user(login: "chaya2z") {
+                  repositories(
+                    first: 100
+                    after: $endCursor
+                    ownerAffiliations: [OWNER]
+                    privacy: PUBLIC
+                    isFork: false
+                  ) {
+                    nodes {
+                      nameWithOwner
+                      languages(first: 100) {
+                        totalCount
+                        edges {
+                          size
+                          node {
+                            name
+                          }
+                        }
+                      }
+                    }
+                    pageInfo {
+                      hasNextPage
+                      endCursor
+                    }
+                  }
+                }
+              }
+            ' | jq -cS '
+              [.[].data.user.repositories.nodes[]]
+              | if any(.[]; (.languages.totalCount // 0) >
+                    ((.languages.edges // []) | length))
+                then error("Language pagination required")
+                else .
+                end
+              | map({
+                  repository: .nameWithOwner,
+                  languages: [
+                    .languages.edges[]?
+                    | {language: .node.name, bytes: .size}
+                  ] | sort_by(.language)
+                })
+              | sort_by(.repository)
+            '
+          }
+
+          app=$(fetch_languages "$APP_TOKEN")
+          builtin=$(fetch_languages "$BUILTIN_TOKEN")
+
+          if [ "$app" != "$builtin" ]; then
+            echo "Repository languages differ"
+            exit 1
+          fi
+
+          echo "Repository languages are identical"
+
+          jq '
+            length as $repositories
+            | [.[].languages[]]
+            | group_by(.language)
+            | map({
+                language: .[0].language,
+                bytes: (map(.bytes) | add)
+              })
+            | sort_by(.bytes)
+            | reverse
+            | . as $languages
+            | (map(.bytes) | add // 0) as $total
+            | {
+                repositories: $repositories,
+                totalBytes: $total,
+                languages: ($languages | map(. + {
+                  percentage: (
+                    if $total > 0
+                    then ((.bytes * 10000 / $total | round) / 100)
+                    else 0
+                    end
+                  )
+                }))
+              }
+          ' <<< "$builtin"
