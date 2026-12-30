@@ -84,3 +84,81 @@ jobs:
                 ] | unique | length
               end
             '
+
+      - name: Fetch contributions with GitHub App
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          gh api graphql -f query='
+            query {
+              user(login: "chaya2z") {
+                contributionsCollection {
+                  startedAt
+                  endedAt
+                  restrictedContributionsCount
+                  contributionCalendar {
+                    totalContributions
+                    weeks {
+                      contributionDays {
+                        date
+                        contributionCount
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ' --jq '
+            .data.user.contributionsCollection
+            | {
+                startedAt,
+                endedAt,
+                restrictedContributionsCount,
+                totalContributions: .contributionCalendar.totalContributions,
+                activeDays: (
+                  [.contributionCalendar.weeks[].contributionDays[]
+                    | select(.contributionCount > 0)]
+                  | length
+                )
+              }
+          '
+
+
+      - name: Fetch contributions with GITHUB_TOKEN
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api graphql -f query='
+            query {
+              user(login: "chaya2z") {
+                contributionsCollection {
+                  startedAt
+                  endedAt
+                  restrictedContributionsCount
+                  contributionCalendar {
+                    totalContributions
+                    weeks {
+                      contributionDays {
+                        date
+                        contributionCount
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ' --jq '
+            .data.user.contributionsCollection
+            | {
+                startedAt,
+                endedAt,
+                restrictedContributionsCount,
+                totalContributions: .contributionCalendar.totalContributions,
+                activeDays: (
+                  [.contributionCalendar.weeks[].contributionDays[]
+                    | select(.contributionCount > 0)]
+                  | length
+                )
+              }
+          '
